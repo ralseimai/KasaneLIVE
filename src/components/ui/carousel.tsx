@@ -93,12 +93,18 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
-    onSelect(api)
     api.on("reInit", onSelect)
     api.on("select", onSelect)
 
+    // Embla never replays the current selection, so read it once after mount.
+    // Deferred to the next frame so the initial sync isn't a cascading render
+    // from inside the effect body.
+    const frame = requestAnimationFrame(() => onSelect(api))
+
     return () => {
-      api?.off("select", onSelect)
+      cancelAnimationFrame(frame)
+      api.off("reInit", onSelect)
+      api.off("select", onSelect)
     }
   }, [api, onSelect])
 
