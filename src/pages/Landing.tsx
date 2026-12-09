@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
+import { InstallButton } from "@/components/InstallButton";
 import { Mark, Wordmark } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/use-auth";
@@ -45,7 +46,8 @@ export default function Landing() {
             <Mark className="size-8" />
             <Wordmark className="text-sm" />
           </Link>
-          <nav className="flex items-center gap-6 text-sm">
+          <nav className="flex items-center gap-4 text-sm sm:gap-6">
+            <InstallButton />
             <ThemeToggle />
             <a
               href="#how"
