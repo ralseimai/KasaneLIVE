@@ -1,0 +1,21 @@
+/* KasaneLIVE brand palette v1.0
+   Copy the variables you need, or the whole block, into your stylesheet. */
+
+:root {
+  /* Core */
+  --kl-signal: #c8334f; /* Primary. Buttons, links, "LIVE", focus rings. */
+  --kl-blush: #e87484; /* Secondary. Highlights, the wordmark dot, dark-mode text. */
+  --kl-burgundy: #7e2334; /* Deep accent. Charts, hovers on signal, print. */
+  --kl-ink: #0a0a0a; /* Text and the logo tile. Never pure black. */
+  --kl-paper: #ffffff; /* Page background. */
+
+  /* Neutrals */
+  --kl-mist: #f4f4f5; /* Subtle fills and dividers on light. */
+  --kl-slate: #71717a; /* Secondary text on light (AA at 14px+). */
+  --kl-graphite: #262626; /* Cards and dividers on dark. */
+
+  /* Pairings that pass WCAG AA for normal text */
+  --kl-on-signal: #ffffff; /* 5.2:1 on signal */
+  --kl-on-blush: #0a0a0a; /* 6.8:1 on blush */
+  --kl-on-ink: #ffffff; /* 19.8:1 on ink */
+}

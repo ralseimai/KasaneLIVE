@@ -2019,7 +2019,7 @@ const STOCK_LAYOUT = {
 } as const satisfies Partial<ThemeDraft>;
 
 const STOCK_THEME: ThemeDraft = {
-  accent: "#f97316",
+  accent: "#c8334f",
   background: "#ffffff",
   ink: "#171717",
   ...STOCK_LAYOUT,
@@ -2030,7 +2030,7 @@ const THEME_PRESETS: { name: string; theme: ThemeDraft }[] = [
   {
     name: "Carbon",
     theme: {
-      accent: "#f97316",
+      accent: "#e87484",
       background: "#0b0b0c",
       ink: "#f5f5f4",
       ...STOCK_LAYOUT,
@@ -2039,7 +2039,7 @@ const THEME_PRESETS: { name: string; theme: ThemeDraft }[] = [
   {
     name: "Gallery",
     theme: {
-      accent: "#b45309",
+      accent: "#7e2334",
       background: "#faf7f2",
       ink: "#1c1917",
       ...STOCK_LAYOUT,

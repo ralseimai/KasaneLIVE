@@ -11,7 +11,7 @@ import { requireMembership } from "./workspaces";
 
 export const DOOR_COUNT = 24;
 const DEFAULT_TITLE = "KasaneLIVE Advent";
-const DEFAULT_ACCENT = "#f97316"; // the studio's signal colour
+const DEFAULT_ACCENT = "#c8334f"; // the studio's signal colour
 const TITLE_MAX = 80;
 const DOOR_TITLE_MAX = 60;
 const MESSAGE_MAX = 600;
@@ -25,7 +25,7 @@ async function requireAuth(ctx: QueryCtx | MutationCtx) {
 
 function normalizeAccent(value: string): string {
   const accent = value.trim();
-  if (!ACCENT_RE.test(accent)) throw new Error("Accent must be a hex colour like #f97316.");
+  if (!ACCENT_RE.test(accent)) throw new Error("Accent must be a hex colour like #c8334f.");
   return accent.toLowerCase();
 }
 

@@ -1,0 +1,67 @@
+{
+  "name": "KasaneLIVE",
+  "version": "1.0",
+  "colors": [
+    {
+      "name": "Signal",
+      "token": "--kl-signal",
+      "hex": "#C8334F",
+      "rgb": "200, 51, 79",
+      "role": "Primary brand colour. Buttons, links, the LIVE half of the wordmark, focus rings."
+    },
+    {
+      "name": "Blush",
+      "token": "--kl-blush",
+      "hex": "#E87484",
+      "rgb": "232, 116, 132",
+      "role": "Secondary. The wordmark dot, highlights, accent text on dark backgrounds."
+    },
+    {
+      "name": "Burgundy",
+      "token": "--kl-burgundy",
+      "hex": "#7E2334",
+      "rgb": "126, 35, 52",
+      "role": "Deep accent for charts, pressed states and print."
+    },
+    {
+      "name": "Ink",
+      "token": "--kl-ink",
+      "hex": "#0A0A0A",
+      "rgb": "10, 10, 10",
+      "role": "Body text and the logo tile. Use instead of pure black."
+    },
+    {
+      "name": "Paper",
+      "token": "--kl-paper",
+      "hex": "#FFFFFF",
+      "rgb": "255, 255, 255",
+      "role": "Light background."
+    },
+    {
+      "name": "Mist",
+      "token": "--kl-mist",
+      "hex": "#F4F4F5",
+      "rgb": "244, 244, 245",
+      "role": "Subtle fills and dividers on light backgrounds."
+    },
+    {
+      "name": "Slate",
+      "token": "--kl-slate",
+      "hex": "#71717A",
+      "rgb": "113, 113, 122",
+      "role": "Secondary text on light backgrounds."
+    },
+    {
+      "name": "Graphite",
+      "token": "--kl-graphite",
+      "hex": "#262626",
+      "rgb": "38, 38, 38",
+      "role": "Cards and dividers on dark backgrounds."
+    }
+  ],
+  "pairings": [
+    { "foreground": "#FFFFFF", "background": "#C8334F", "ratio": 5.2, "wcag": "AA" },
+    { "foreground": "#0A0A0A", "background": "#E87484", "ratio": 6.8, "wcag": "AA" },
+    { "foreground": "#FFFFFF", "background": "#0A0A0A", "ratio": 19.8, "wcag": "AAA" }
+  ]
+}

@@ -17,6 +17,7 @@ const Landing = lazy(() => import("./pages/Landing.tsx"));
 const AuthPage = lazy(() => import("./pages/Auth.tsx"));
 const Admin = lazy(() => import("./pages/Admin.tsx"));
 const Display = lazy(() => import("./pages/Display.tsx"));
+const Brand = lazy(() => import("./pages/Brand.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 // Simple loading fallback for route transitions
@@ -84,7 +85,15 @@ class RootErrorBoundary extends React.Component<
   }
 }
 
-const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
+// The published build reads its backend address from .env.production. If it is
+// missing, say so on the page: a thrown error here would leave a blank screen.
+const convexUrl = import.meta.env.VITE_CONVEX_URL as string | undefined;
+if (!convexUrl) {
+  document.getElementById("root")!.textContent =
+    "KasaneLIVE cannot start: VITE_CONVEX_URL is missing from this build.";
+  throw new Error("VITE_CONVEX_URL is missing from this build.");
+}
+const convex = new ConvexReactClient(convexUrl);
 
 
 
@@ -148,6 +157,8 @@ createRoot(document.getElementById("root")!).render(
               />
               {/* Public fullscreen signage screen */}
               <Route path="/display" element={<Display />} />
+              {/* Public brand kit and asset downloads */}
+              <Route path="/brand" element={<Brand />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

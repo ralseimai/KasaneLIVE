@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import { InstallButton } from "@/components/InstallButton";
-import { Mark, Wordmark } from "@/components/Logo";
+import { DrillPair, Mark, Wordmark } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/use-auth";
 import { useEffect, useState } from "react";
@@ -39,6 +39,12 @@ export default function Landing() {
       transition={{ duration: 0.5 }}
       className="flex min-h-screen flex-col bg-background text-neutral-950 dark:text-neutral-100"
     >
+      {/* Twin-drill brand stripe */}
+      <div
+        aria-hidden
+        className="h-1 w-full bg-gradient-to-r from-signal/70 via-blush to-signal/70"
+      />
+
       {/* Nav */}
       <header className="border-b border-border">
         <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-6">
@@ -49,6 +55,12 @@ export default function Landing() {
           <nav className="flex items-center gap-4 text-sm sm:gap-6">
             <InstallButton />
             <ThemeToggle />
+            <Link
+              to="/brand"
+              className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block"
+            >
+              Brand
+            </Link>
             <a
               href="#how"
               className="hidden text-muted-foreground transition-colors hover:text-foreground sm:block"
@@ -72,15 +84,25 @@ export default function Landing() {
       </header>
 
       {/* Hero */}
-      <section className="border-b border-border">
-        <div className="mx-auto w-full max-w-5xl px-6 pb-28 pt-24 sm:pb-36 sm:pt-32">
-          <motion.p
+      <section className="relative overflow-hidden border-b border-border">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-40 -top-48 size-[38rem] rounded-full bg-signal/5 blur-3xl"
+        />
+        <DrillPair className="pointer-events-none absolute right-0 top-16 hidden size-[24rem] -rotate-12 text-signal/10 lg:block" />
+        <div className="relative mx-auto w-full max-w-5xl px-6 pb-28 pt-24 sm:pb-36 sm:pt-32">
+          <motion.div
             {...fadeUp}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-[11px] font-medium uppercase tracking-[0.4em] text-neutral-400 dark:text-neutral-500"
+            className="flex flex-wrap items-center gap-3"
           >
-            Live signage, quietly done
-          </motion.p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.4em] text-neutral-400 dark:text-neutral-500">
+              Live signage, quietly done
+            </p>
+            <span className="rounded-full border border-signal/30 bg-signal/10 px-2 py-0.5 text-[10px] font-medium tracking-[0.2em] text-signal dark:border-blush/30 dark:bg-blush/10 dark:text-blush">
+              0401
+            </span>
+          </motion.div>
           <motion.h1
             {...fadeUp}
             transition={{ duration: 0.6, delay: 0.08, ease: "easeOut" }}
@@ -88,7 +110,7 @@ export default function Landing() {
           >
             Free, Web-based
             <br />
-            <span className="font-medium">Digital Signage</span>
+            <span className="font-medium italic">Digital Signage</span>
             <br />
             <span className="text-neutral-400 dark:text-neutral-500">
               (for the rest of us!)
@@ -318,12 +340,21 @@ export default function Landing() {
       <div className="flex-1" />
       <footer className="border-t border-border">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-6 py-8 text-[11px] uppercase tracking-[0.25em] text-neutral-400 dark:text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
-          <span>
+          <span className="flex items-center gap-3">
             Kasane<span className="font-light">LIVE</span>
+            <span className="text-signal">0401</span>
           </span>
-          <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-signal" />
-            Minimal signage · Full attention
+          <span className="flex items-center gap-5">
+            <span className="flex items-center gap-2">
+              <span className="size-1.5 rounded-full bg-signal" />
+              Minimal signage · Full attention
+            </span>
+            <Link
+              to="/brand"
+              className="transition-colors hover:text-foreground"
+            >
+              Brand kit
+            </Link>
           </span>
         </div>
       </footer>

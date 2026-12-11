@@ -26,7 +26,7 @@ export type DisplayTheme = {
 
 /** The stock look, mirrored by the studio form before a theme is saved. */
 export const DEFAULT_THEME: DisplayTheme = {
-  accent: "#f97316",
+  accent: "#c8334f",
   background: "#ffffff",
   ink: "#171717",
   headerAlign: "left",
@@ -47,7 +47,7 @@ async function requireAuth(ctx: QueryCtx | MutationCtx) {
 function normalizeColour(value: string, label: string): string {
   const colour = value.trim();
   if (!HEX_RE.test(colour))
-    throw new Error(`${label} must be a hex colour like #f97316.`);
+    throw new Error(`${label} must be a hex colour like #c8334f.`);
   return colour.toLowerCase();
 }
 
